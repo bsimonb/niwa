@@ -14,7 +14,17 @@ jobs:
     timeout-minutes: 150
     steps:
       - name: Projekt holen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Projekt aus niwa.zip auspacken (falls nötig)
+        run: |
+          if [ -f niwa.zip ] && [ ! -f build.sh ]; then
+            unzip -q niwa.zip
+            rm -rf niwa/.github
+            cp -a niwa/. .
+            rm -rf niwa
+          fi
+          ls -la
 
       - name: Platz auf dem Build-Server schaffen
         run: |
